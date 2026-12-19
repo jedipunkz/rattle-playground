@@ -1,0 +1,12 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+use Rattle.bounds.crate.needs as needs
+from std.Logic use inl, inr
+
+-- 手で証明しなかった goal (clamp, add) は既定の tactic が試す。
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+
+-- max の goal は戻り値が ensures を満たすこと。if の分岐ごとに grind_qf で閉じる。
+pub max {𝓁} : needs.max-needs {𝓁}
+max = record { returns = λ known. elim known.if-x-y.branch [ inl way ↦ grind_qf | inr way ↦ grind_qf ] }

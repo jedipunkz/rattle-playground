@@ -1,0 +1,28 @@
+//! 契約 (requires / ensures) と証明の最小例。
+
+/// 戻り値は specs/Lib.antt の `larger` と一致する。証明は proofs/Lib.antt に手で書く。
+#[total]
+pub fn max(x: u8, y: u8) -> u8
+    ensures { result ≡ specs.larger x y }
+{
+    if x < y { y } else { x }
+}
+
+/// 呼び出し側は `lo ≤ hi` を証明する義務を負う。実行時チェックは無い。
+#[total]
+pub fn clamp(x: u8, lo: u8, hi: u8) -> u8
+    requires { lo ≤ hi }
+    ensures { (lo ≤ result) × (result ≤ hi) }
+{
+    if x < lo { lo } else if hi < x { hi } else { x }
+}
+
+/// `a + b` は「オーバーフローしない」という証明義務を生む。
+/// requires を消すと、その義務を証明できずに build が落ちる。
+#[total]
+pub fn add(a: u8, b: u8) -> u8
+    requires { a + b < 256 }
+    ensures { result ≡ a + b }
+{
+    a + b
+}
