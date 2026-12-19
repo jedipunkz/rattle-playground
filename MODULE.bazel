@@ -1,0 +1,9 @@
+"""Rattle を submodule (rattle/) から使う。anthropics/rattle の tests/outside と同じ構成。"""
+
+module(name = "rattle_playground")
+
+bazel_dep(name = "rattle")
+local_path_override(
+    module_name = "rattle",
+    path = "rattle/rattle",
+)

@@ -1,0 +1,2 @@
+# Rattle 側の個人設定（あれば）を読む。tests/outside と同じ方式。
+try-import %workspace%/rattle/rattle/user.bazelrc
